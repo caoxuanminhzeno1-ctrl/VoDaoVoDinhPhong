@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Võ Đạo Vô Đỉnh Phong - Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101a2b;color:#f4f6fa;font-family:system-ui,Arial;padding:12px}
+main{max-width:900px;margin:auto}.title{text-align:center;color:#ffd166;font-size:24px;font-weight:800}.sub{text-align:center;color:#b7c6dc}
+.panel{background:#1c2b43;border:1px solid #405672;border-radius:12px;padding:12px;margin:10px 0}
+button,select{border:0;border-radius:9px;padding:10px;color:white;background:#2764b5;font-weight:bold;margin:3px;cursor:pointer}
+button.alt{background:#455a72}button.gold{background:#a66a12}button.red{background:#a43b43}
+.bar{height:13px;background:#38475c;border-radius:8px;overflow:hidden;margin:4px 0 10px}.fill{height:100%}
+#hpbar{background:#e64747}#kibar{background:#347cde}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.log{white-space:pre-wrap;min-height:75px;background:#101a2b;border-radius:10px;padding:10px}
+.hero{font-size:56px;text-align:center;padding:10px}.map{background:linear-gradient(#79c8eb,#a4e1ee 50%,#476b4a 50%,#31513a);border-radius:12px;padding:12px;text-align:center;min-height:115px}
+small{color:#bfcee0}.loot{color:#ffd166}.tag{color:#8fe2a7;font-weight:bold}
+</style></head><body><main>
+<div class="title">🐉 Võ Đạo Vô Đỉnh Phong</div><div class="sub">Bản trải nghiệm 0.3 · Chú Bé Rồng-inspired demo</div>
+<div class="panel"><div><b>Nick thử nghiệm:</b> <span class="tag">VoDaoMax</span> · <b>Trạng thái:</b> <span class="tag">Max demo</span></div>
+<div class="hero">🥋⚡</div><div style="text-align:center"><b>VoDaoMax · Chiến binh tối thượng · Lv.999</b></div>
+<div>HP <span id="hp">999999/999999</span></div><div class="bar"><div class="fill" id="hpbar" style="width:100%"></div></div>
+<div>KI <span id="ki">999999/999999</span></div><div class="bar"><div class="fill" id="kibar" style="width:100%"></div></div>
+<div class="grid"><div>💥 Sức mạnh: <b>999.999.999</b></div><div>🪙 Zeni: <b>999.999.999</b></div><div>⭐ Tiềm năng: <b>MAX</b></div><div>🌟 Nội tại: <b>Huyền thoại</b></div></div></div>
+<div class="panel"><h3>🛡️ Bộ trang bị tối thượng</h3><div class="grid" id="gear"><div>👕 Áo: Giáp Thần Long (MAX)</div><div>👖 Quần: Quần Hủy Diệt (MAX)</div><div>👟 Giày: Phi Hành Vũ Trụ (MAX)</div><div>🧤 Găng: Quyền Năng Vô Cực (MAX)</div><div>💍 Phụ kiện: 3 món huyền thoại</div><div>🌀 Cải trang: Chiến Thần (MAX)</div></div></div>
+<div class="panel"><h3>🐲 Đệ tử mạnh nhất</h3><div class="hero">🐉</div><b>Long Vệ · Lv.999 · Đệ tử tối thượng</b><p>HP, KI, sức mạnh và kỹ năng đều tối đa trong bản demo.</p><button onclick="say('Long Vệ đã được triệu hồi, sẵn sàng chiến đấu!')">Triệu hồi đệ tử</button><button class="alt" onclick="say('Đệ tử đang tự động hỗ trợ chiến đấu (mô phỏng).')">Hỗ trợ</button></div>
+<div class="panel"><h3>🗺️ Du hành bản đồ</h3><div class="map"><b id="mapname">Trái Đất · Làng</b><p id="mapdesc">Một vùng đất yên bình để bắt đầu chuyến phiêu lưu.</p></div>
+<div class="grid"><button onclick="travel('Trái Đất · Làng','Làng khởi đầu, NPC và khu luyện tập.')">🌍 Trái Đất</button><button onclick="travel('Namek · Rừng','Rừng Namek, quái vật và nhiệm vụ.')">🟢 Namek</button><button onclick="travel('Xayda · Núi lửa','Vùng núi lửa và chiến binh mạnh.')">🔴 Xayda</button><button onclick="travel('Vũ trụ · Đấu trường','Đấu trường thử thách (mô phỏng).')">🌌 Đấu trường</button><button onclick="travel('Thần giới','Bản đồ bí ẩn, không giới hạn cấp trong demo.')">✨ Thần giới</button><button onclick="travel('Địa ngục','Khu vực nguy hiểm dành cho chiến binh.')">🔥 Địa ngục</button></div><small>Demo mở quyền đi đến tất cả bản đồ; bản đồ thật sẽ được bổ sung sau.</small></div>
+<div class="panel"><h3>⚔️ Chiến đấu thử</h3><div class="grid"><button onclick="attack()">👊 Đánh thường</button><button onclick="skill()">⚡ Chưởng KI</button><button class="gold" onclick="summon()">🐉 Đệ tử tấn công</button><button class="alt" onclick="resetmob()">🔄 Đổi quái</button></div><b id="mobname">Saibamen</b><div id="mobhp">HP quái: 5000/5000</div><div class="bar"><div class="fill" id="mobbar" style="width:100%;background:#62cf78"></div></div></div>
+<div class="panel"><h3>🎒 Túi vật phẩm</h3><div class="grid"><div>💎 Đá quý x999</div><div>🧪 Bình hồi phục x999</div><div>📦 Vật phẩm demo x99</div><div>🪙 Zeni tối đa</div></div><p class="loot">Đây là tài khoản thử nghiệm mạnh tối đa, không phải dữ liệu server.</p></div>
+<div class="panel"><h3>📜 Nhật ký</h3><div class="log" id="log">Chào mừng VoDaoMax! Tài khoản demo đã được mở khóa toàn bộ bản đồ, trang bị và đệ tử.</div><button class="alt" onclick="clearlog()">Xóa nhật ký</button></div>
+</main><script>
+let mob=5000,mm=5000;
+function say(s){document.getElementById('log').textContent=s}
+function travel(n,d){document.getElementById('mapname').textContent=n;document.getElementById('mapdesc').textContent=d;say('Bạn đã dịch chuyển đến '+n+'. (Mô phỏng)')}
+function update(){document.getElementById('mobhp').textContent='HP quái: '+mob+'/'+mm;document.getElementById('mobbar').style.width=(mob/mm*100)+'%'}
+function damage(d,who){mob=Math.max(0,mob-d);if(mob===0){say(who+' hạ quái! Nhận EXP và vật phẩm (mô phỏng).')}else say(who+' gây '+d.toLocaleString('vi-VN')+' sát thương.');update()}
+function attack(){damage(1000000,'Đòn đánh tối thượng')}
+function skill(){damage(2500000,'Chưởng KI')}
+function summon(){damage(5000000,'Long Vệ')}
+function resetmob(){mob=mm;document.getElementById('mobname').textContent=['Saibamen','Rùa đá','Quỷ núi','Boss thử nghiệm'][Math.floor(Math.random()*4)];say('Một đối thủ mới xuất hiện!');update()}
+function clearlog(){say('')}
+update();
+</script></body></html>
